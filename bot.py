@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Amazon Associates compliance posting bot (Telegram), dry run by default.
+"""Amazon Associates compliance posting bot (publishes to the GitHub Pages site), dry run by default.
+
+v2: Telegram was removed as the publishing destination. The bot now writes the
+formatted post as a new Markdown file (YYYY-MM-DD-slug.md) in the repo root,
+next to the manual posts, and adds it to the README.md post list. The GitHub
+Actions workflow (.github/workflows/run-bot.yml) commits and pushes those files
+to main (with the optional BOT_COMMIT_TOKEN if set, otherwise the built-in
+GITHUB_TOKEN). bot.py itself never runs git and never
+uses the network.
 
 Based on Santina's own bot.py. Her function names, structure, price handling,
 queue ordering, COOLDOWN_DAYS/DB_PATH and footer are kept as she wrote them.
 Changes are marked "FIX" in comments. Standard library only.
 
-  python3 bot.py                 dry run: print + log the post, send nothing
+  python3 bot.py                 dry run: print the post + README line it would write; writes nothing
   python3 bot.py --mark          dry run, but mark the item posted (cooldown test)
-  python3 bot.py --live          really post to Telegram (needs the 3 env vars)
+  python3 bot.py --live          write the new post file and update README.md (needs AMAZON_PARTNER_TAG)
   python3 bot.py --jitter        wait a random 5-15 minutes first
 """
 from __future__ import annotations  # FIX (8): lets "str | None" run on Python 3.7-3.9 too
@@ -20,9 +28,6 @@ import random
 import sqlite3
 import argparse
 import urllib.parse
-import urllib.request
-import urllib.error
-import json
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,17 +60,18 @@ try:
 except ImportError:
     _load_env_fallback()
 
-# FIX (4): AMAZON_PARTNER_TAG is checked first; TELEGRAM_PARTNER_TAG still works
-# as a fallback if that's the name she already uses.
+# The only required setting for --live is AMAZON_PARTNER_TAG (her tag: ballerinabarz-20).
+# AMAZON_PARTNER_TAG is checked first; TELEGRAM_PARTNER_TAG is kept only as an
+# older fallback name (youtube_shorts.py checks the same two names).
 PARTNER_TAG = os.getenv("AMAZON_PARTNER_TAG") or os.getenv("TELEGRAM_PARTNER_TAG")
-BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-CHANNEL_ID = os.getenv("TELEGRAM_PUBLIC_CHANNEL_ID")
+# v2: folder that holds the site's Markdown posts and README.md (default: repo root,
+# next to this script). Override with SITE_DIR for tests.
+SITE_DIR = os.getenv("SITE_DIR", HERE)
 DB_PATH = os.getenv("DB_PATH", "amazon_bot.db")
 COOLDOWN_DAYS = int(os.getenv("COOLDOWN_DAYS", "14"))
 USE_CREATORS_API = os.getenv("USE_CREATORS_API", "false").lower() == "true"
 
 PLACEHOLDER_TAG = "yourtag-20"
-DRY_RUN_LOG = os.path.join(HERE, "dry_run_posts.log")
 MIN_COMMENTARY_CHARS = 20
 
 # Link shorteners are banned by Amazon's Associates terms.
@@ -86,11 +92,8 @@ def resolve_db_path():
 
 
 def mask_secrets(text) -> str:
-    """FIX (7): strip the Telegram bot token from anything we print or log."""
-    text = str(text)
-    if BOT_TOKEN:
-        text = text.replace(BOT_TOKEN, "***MASKED***")
-    return text
+    """Kept for compatibility. v2 removed the Telegram token, so nothing to mask here."""
+    return str(text)
 
 
 def sanitize_no_price_text(text: str) -> str:
@@ -199,48 +202,172 @@ def validate(message_text: str, affiliate_url: str, commentary: str,
     return problems
 
 
-def post_to_telegram(message_text: str) -> bool:
-    if not BOT_TOKEN or not CHANNEL_ID:
-        raise ValueError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_PUBLIC_CHANNEL_ID.")
+# ------------------------------------------------------------------ site posts
+# v2: the publishing destination is the GitHub Pages site
+# (https://ballerinabarz26.github.io/toolbox-picks/). Manual posts live in the
+# repo root as YYYY-MM-DD-slug.md with this layout:
+#
+#   ---
+#   title: "Post Title"
+#   date: YYYY-MM-DD
+#   ---
+#
+#   # Post Title
+#
+#   <commentary paragraphs>
+#
+#   [Link text on Amazon](https://www.amazon.com/dp/ASIN?tag=...)
+#
+#   ---
+#
+#   As an Amazon Associate I earn from qualifying purchases.
+#
+#   #ad
+#
+# and README.md lists them under "## Posts" as
+#   - [Post Title](./YYYY-MM-DD-slug.html) (Month D, YYYY)
 
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": CHANNEL_ID,
-        "text": message_text,
-        "disable_web_page_preview": False,
-    }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    # FIX (7): catch HTTP/network errors and mask the token (the URL holds it).
+DISCLOSURE_SENTENCE = "As an Amazon Associate I earn from qualifying purchases."
+README_ENTRY_RE = re.compile(r"^- \[.*\]\(\./(\d{4}-\d{2}-\d{2})-[^)]*\.html\) \(.*\)\s*$")
+
+
+def resolve_site_dir() -> str:
+    return SITE_DIR if os.path.isabs(SITE_DIR) else os.path.join(HERE, SITE_DIR)
+
+
+def slugify(text: str) -> str:
+    """Lowercase ASCII slug: letters/digits separated by single hyphens."""
+    import unicodedata
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    text = text.lower().replace("&", " and ")
+    text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    return text[:80].strip("-") or "post"
+
+
+def local_today():
+    """Today's date in Santina's time zone (America/New_York). Actions runners use
+    UTC, so using the runner's clock would date late-evening posts to tomorrow."""
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            status = resp.getcode()
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/New_York")).date()
+    except Exception:  # pragma: no cover - no tz database available
+        return datetime.now().date()
+
+
+def long_date(d) -> str:
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def yaml_quote(text: str) -> str:
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def build_site_post(title: str, commentary: str, affiliate_url: str, post_date) -> str:
+    """Markdown post in the same format as the manual posts."""
+    link_text = f"{title} on Amazon" if "/dp/" in affiliate_url else f"Browse {title} on Amazon"
+    return (
+        "---\n"
+        f"title: {yaml_quote(title)}\n"
+        f"date: {post_date.isoformat()}\n"
+        "---\n"
+        "\n"
+        f"# {title}\n"
+        "\n"
+        f"{commentary.strip()}\n"
+        "\n"
+        f"[{link_text}]({affiliate_url})\n"
+        "\n"
+        "---\n"
+        "\n"
+        f"{DISCLOSURE_SENTENCE}\n"
+        "\n"
+        "#ad\n"
+    )
+
+
+def build_readme_entry(title: str, filename: str, post_date) -> str:
+    html_name = filename[:-3] + ".html" if filename.endswith(".md") else filename
+    safe_title = title.replace("[", "\\[").replace("]", "\\]")
+    return f"- [{safe_title}](./{html_name}) ({long_date(post_date)})"
+
+
+def readme_with_entry(readme_text: str, entry: str, post_date) -> str:
+    """Return README text with `entry` added to the '## Posts' list, kept in date
+    order (after existing entries with the same or an earlier date)."""
+    lines = readme_text.split("\n")
+    try:
+        head = next(i for i, l in enumerate(lines) if l.strip() == "## Posts")
+    except StopIteration:
+        raise ValueError("README.md has no '## Posts' heading; not changing it.")
+    last_list = None
+    insert_at = None
+    i = head + 1
+    while i < len(lines):
+        line = lines[i]
+        m = README_ENTRY_RE.match(line)
+        if m:
+            last_list = i
+            if m.group(1) <= post_date.isoformat():
+                insert_at = i + 1
+            elif insert_at is None:
+                insert_at = i
+        elif line.startswith("## ") or line.strip() == "---":
+            break
+        i += 1
+    if insert_at is None:
+        insert_at = (last_list + 1) if last_list is not None else head + 1
+        # No list items yet: put it after the blank line under the heading if present.
+        if last_list is None and insert_at < len(lines) and lines[insert_at].strip() == "":
+            insert_at += 1
+    lines.insert(insert_at, entry)
+    return "\n".join(lines)
+
+
+def plan_site_post(title: str, commentary: str, affiliate_url: str, post_date=None, site_dir=None):
+    """Work out the file name, post text, README line and new README text.
+    Returns (plan_dict, problems). Nothing is written."""
+    site_dir = site_dir or resolve_site_dir()
+    post_date = post_date or local_today()
+    filename = f"{post_date.isoformat()}-{slugify(title)}.md"
+    path = os.path.join(site_dir, filename)
+    readme_path = os.path.join(site_dir, "README.md")
+    problems = []
+    if os.path.exists(path):
+        problems.append(f"{filename} already exists; skipping to avoid overwriting it.")
+    post_text = build_site_post(title, commentary, affiliate_url, post_date)
+    entry = build_readme_entry(title, filename, post_date)
+    new_readme = None
+    if not os.path.isfile(readme_path):
+        problems.append("README.md not found in the site folder.")
+    else:
+        with open(readme_path, encoding="utf-8") as fh:
+            readme_text = fh.read()
+        if f"](./{filename[:-3]}.html)" in readme_text:
+            problems.append(f"README.md already lists {filename[:-3]}.html; skipping.")
         try:
-            detail = e.read().decode("utf-8", "replace")
-        except Exception:
-            detail = ""
-        print(mask_secrets(f"Telegram HTTP error {e.code}: {detail}"))
-        return False
-    except urllib.error.URLError as e:
-        print(mask_secrets(f"Telegram connection error: {e.reason}"))
-        return False
-    except (ValueError, OSError) as e:
-        print(mask_secrets(f"Telegram response error: {e}"))
-        return False
-    # Only HTTP 200 with ok:true counts as posted.
-    return status == 200 and bool(body.get("ok"))
+            new_readme = readme_with_entry(readme_text, entry, post_date)
+        except ValueError as e:
+            problems.append(str(e))
+    plan = {"filename": filename, "path": path, "readme_path": readme_path,
+            "post_text": post_text, "entry": entry, "new_readme": new_readme,
+            "site_dir": site_dir}
+    return plan, problems
 
 
-def append_dry_run_log(post_text: str, row_id: int) -> None:
-    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with open(DRY_RUN_LOG, "a", encoding="utf-8") as fh:
-        fh.write(f"===== DRY RUN {stamp} | item ID {row_id} =====\n{post_text}\n\n")
+def _atomic_write(path: str, text: str) -> None:
+    tmp = path + ".tmp-bot"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    os.replace(tmp, path)
+
+
+def write_site_post(plan: dict) -> None:
+    """Live only: create the new post file (never overwrites) and update README.md."""
+    if os.path.exists(plan["path"]):
+        raise FileExistsError(plan["path"])
+    with open(plan["path"], "x", encoding="utf-8", newline="\n") as fh:
+        fh.write(plan["post_text"])
+    _atomic_write(plan["readme_path"], plan["new_readme"])
 
 
 def keepa_status() -> None:
@@ -248,6 +375,14 @@ def keepa_status() -> None:
     # works from the local SQLite queue. Kept here as a placeholder.
     if os.getenv("KEEPA_API_KEY"):
         print("Note: KEEPA_API_KEY is set, but Keepa deal discovery is not implemented; using the local queue.")
+
+
+MARK_POSTED_SQL = """
+                UPDATE product_queue
+                SET status = 'posted',
+                    last_posted_at = CURRENT_TIMESTAMP
+                WHERE id = ?
+                """
 
 
 def run_once(use_jitter: bool = False, live: bool = False, mark: bool = False):
@@ -262,16 +397,14 @@ def run_once(use_jitter: bool = False, live: bool = False, mark: bool = False):
     keepa_status()
 
     if live:
-        # FIX (1): live posting needs the explicit --live flag AND all 3 vars.
-        missing = [n for n, v in (("AMAZON_PARTNER_TAG", PARTNER_TAG),
-                                  ("TELEGRAM_BOT_TOKEN", BOT_TOKEN),
-                                  ("TELEGRAM_PUBLIC_CHANNEL_ID", CHANNEL_ID)) if not v]
-        if missing:
-            print("LIVE mode refused: missing " + ", ".join(missing) + ". Nothing was sent.")
+        # v2: live only needs AMAZON_PARTNER_TAG. Committing/pushing is done by the
+        # GitHub Actions workflow (BOT_COMMIT_TOKEN if set, else the built-in GITHUB_TOKEN).
+        if not PARTNER_TAG:
+            print("LIVE mode refused: missing AMAZON_PARTNER_TAG. Nothing was written.")
             return 2
-        print("MODE: LIVE (will post to Telegram)")
+        print("MODE: LIVE (will write a new post file for the site and update README.md)")
     else:
-        print("MODE: DRY RUN (nothing is sent to Telegram)")
+        print("MODE: DRY RUN (nothing is written, committed, or pushed)")
         if not PARTNER_TAG:
             # FIX (4): placeholder tag for dry runs only.
             PARTNER_TAG = PLACEHOLDER_TAG
@@ -294,61 +427,54 @@ def run_once(use_jitter: bool = False, live: bool = False, mark: bool = False):
         safe_title = sanitize_no_price_text(product_name)
         safe_commentary = sanitize_no_price_text(commentary)
         affiliate_url = build_affiliate_url(asin, search_query)
-        price_block = build_price_block(live_api_price=None)
 
-        post_text = (
-            f"{safe_title}\n\n"
-            f"{safe_commentary}\n\n"
-            f"{price_block}\n"
-            f"{affiliate_url}\n\n"
-            f"#ad #CommissionsEarned"
-        )
+        plan, plan_problems = plan_site_post(safe_title, safe_commentary, affiliate_url)
+        site_post = plan["post_text"]
 
-        problems = validate(post_text, affiliate_url, safe_commentary)
+        # Compliance gate on the exact Markdown that would go on the site.
+        problems = validate(site_post, affiliate_url, safe_commentary)
         if problems:
             print(f"Compliance check FAILED for item ID {row_id}. Not posted, not marked.")
             for p in problems:
                 print("  - " + mask_secrets(p))
             return 3
 
-        print("----- POST -----")
-        print(post_text)
-        print("----------------")
+        print(f"----- NEW POST FILE: {plan['filename']} -----")
+        print(site_post, end="")
+        print("----- README.md LINE TO ADD -----")
+        print(plan["entry"])
+        print("---------------------------------")
+
+        if plan_problems:
+            # Exit 0 on purpose: a skipped duplicate is not an error, and a failed
+            # workflow run would also stop the YouTube Shorts workflow that runs after it.
+            print(f"Skipped item ID {row_id}: nothing written, not marked, README unchanged.")
+            for p in plan_problems:
+                print("  - " + p)
+            return 0
 
         if not live:
-            append_dry_run_log(post_text, row_id)
-            print(f"Dry run: post appended to {DRY_RUN_LOG}. Telegram was not contacted.")
+            print(f"Dry run: would create {plan['filename']} and add the line above to README.md. "
+                  "Nothing was written.")
             if mark:
-                conn.execute(
-                    """
-                    UPDATE product_queue
-                    SET status = 'posted',
-                        last_posted_at = CURRENT_TIMESTAMP
-                    WHERE id = ?
-                    """,
-                    (row_id,),
-                )
+                conn.execute(MARK_POSTED_SQL, (row_id,))
                 conn.commit()
                 print(f"--mark: item ID {row_id} marked posted (dry run test of cooldown only).")
             else:
                 print(f"Item ID {row_id} left unchanged (dry runs don't mark items posted).")
             return 0
 
-        if post_to_telegram(post_text):
-            conn.execute(
-                """
-                UPDATE product_queue
-                SET status = 'posted',
-                    last_posted_at = CURRENT_TIMESTAMP
-                WHERE id = ?
-                """,
-                (row_id,),
-            )
-            conn.commit()
-            print(f"Posted item ID {row_id}: {safe_title}")
-            return 0
-        print(f"Telegram did not confirm the post; item ID {row_id} left unchanged.")
-        return 4
+        try:
+            write_site_post(plan)
+        except (OSError, FileExistsError) as e:
+            print(f"Could not write the site post ({e.__class__.__name__}: {e}); item ID {row_id} left unchanged.")
+            return 4
+
+        conn.execute(MARK_POSTED_SQL, (row_id,))
+        conn.commit()
+        print(f"Wrote {plan['filename']} and updated README.md for item ID {row_id}: {safe_title}")
+        print("The GitHub Actions workflow commits and pushes these files to main.")
+        return 0
     finally:
         conn.close()
 
@@ -356,7 +482,7 @@ def run_once(use_jitter: bool = False, live: bool = False, mark: bool = False):
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Amazon Associates compliance bot (dry run by default).")
     parser.add_argument("--live", action="store_true",
-                        help="Actually post to Telegram. Requires AMAZON_PARTNER_TAG, TELEGRAM_BOT_TOKEN, TELEGRAM_PUBLIC_CHANNEL_ID.")
+                        help="Write the new post Markdown file and update README.md. Requires AMAZON_PARTNER_TAG.")
     parser.add_argument("--jitter", action="store_true",
                         help="Sleep a random 5-15 minutes before running.")
     parser.add_argument("--mark", action="store_true",

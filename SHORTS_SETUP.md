@@ -99,7 +99,7 @@ you asked for it). Ours are 1080x1920 and ~40 s. Title max 100 characters.
   conservative and puts the "Includes paid promotion" label on the video. Turn it off in `build_video_body()` if you decide otherwise.
 - **No prices.** Prices and availability may be shown only if Amazon serves the link that displays them, or you get them from the Creators API / PA-API
   ([Program Policies](https://affiliate-program.amazon.com/help/operating/policies/)). The Short uses no dollar amounts (they're stripped and blocked by validation).
-- **Links.** Use your tag (`tag=midnight-garage-20`); "you must not use a link shortening service in a manner that makes it unclear that you are linking to an Amazon Site"
+- **Links.** Use your tag (`tag=ballerinabarz-20`); "you must not use a link shortening service in a manner that makes it unclear that you are linking to an Amazon Site"
   ([Linking Requirements](https://affiliate-program.amazon.com/help/operating/linking/)). We use the full amazon.com URL in the description and on screen.
 - **Sites list.** The Participation Requirements say you must identify your Site(s) and keep the account information accurate
   ([Program Policies](https://affiliate-program.amazon.com/help/operating/policies/)). Add your YouTube channel URL to your Associates account (Account Settings; exact menu names vary, so look for where websites/apps are listed) **before** the Short goes public. I could not open Associates Central's signed-in pages to confirm the exact menu path.

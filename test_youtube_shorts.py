@@ -14,9 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "toolbox-picks-bot"))
 
-os.environ["AMAZON_PARTNER_TAG"] = "midnight-garage-20"
+os.environ["AMAZON_PARTNER_TAG"] = "ballerinabarz-20"
 import bot  # noqa: E402
-bot.PARTNER_TAG = "midnight-garage-20"
+bot.PARTNER_TAG = "ballerinabarz-20"
 import youtube_shorts as ys  # noqa: E402
 
 POST_ASIN = """---
@@ -70,7 +70,7 @@ class Base(unittest.TestCase):
         conn.close()
         with open(os.path.join(self.tmp, "2026-12-10-gauge.md"), "w", encoding="utf-8") as fh:
             fh.write(POST_ASIN)
-        self.env = mock.patch.dict(os.environ, {"DB_PATH": self.db, "AMAZON_PARTNER_TAG": "midnight-garage-20"})
+        self.env = mock.patch.dict(os.environ, {"DB_PATH": self.db, "AMAZON_PARTNER_TAG": "ballerinabarz-20"})
         self.env.start()
         self.addCleanup(self.env.stop)
         for n in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "YOUTUBE_API_KEY",
@@ -231,7 +231,7 @@ class LiveTests(Base):
         self.assertEqual(body["status"]["privacyStatus"], "private")
         self.assertIs(body["status"]["selfDeclaredMadeForKids"], False)
         self.assertIn("#Shorts", body["snippet"]["title"])
-        self.assertIn("https://www.amazon.com/dp/B09V3KXJPB?tag=midnight-garage-20", body["snippet"]["description"])
+        self.assertIn("https://www.amazon.com/dp/B09V3KXJPB?tag=ballerinabarz-20", body["snippet"]["description"])
         self.assertIn("As an Amazon Associate I earn from qualifying purchases.", body["snippet"]["description"])
         self.assertEqual(self.rows("SELECT queue_id, video_id, privacy_status FROM youtube_shorts_log"), [(1, "VID123", "private")])
         self.assertEqual(self.rows("SELECT status FROM product_queue WHERE id=1"), [("pending",)])
