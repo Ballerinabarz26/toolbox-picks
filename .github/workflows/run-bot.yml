@@ -7,34 +7,166 @@ on:
     - cron: "0 14,17,20,23,2 * * *" # Every 3 hours (UTC)
   workflow_dispatch:
 permissions:
-  contents: write # needed so the final step can push the updated amazon_bot.db
+  contents: write # needed so the final steps can push the new post, README.md and amazon_bot.db
+  pages: write    # needed so the last step can ask GitHub Pages to rebuild the site
 jobs:
   run-bot:
-    # OFF until you turn it on: after adding the three secrets, go to
-    # Settings > Secrets and variables > Actions > Variables and add
-    # BOT_ENABLED = true. Until then every scheduled run is skipped.
+    # OFF until you turn it on: after adding the AMAZON_PARTNER_TAG secret (and
+    # optionally BOT_COMMIT_TOKEN), go to Settings > Secrets and variables >
+    # Actions > Variables and add BOT_ENABLED = true. Until then every scheduled
+    # run is skipped.
     if: ${{ vars.BOT_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     steps:
+      # Token used to check out AND to push back to main:
+      # - BOT_COMMIT_TOKEN (optional, recommended): a fine-grained personal access
+      #   token you create, limited to this repo, Contents: Read and write. A push
+      #   made with a personal token triggers the normal GitHub Pages build.
+      # - If BOT_COMMIT_TOKEN is not set, the built-in GITHUB_TOKEN is used. A push
+      #   made with GITHUB_TOKEN does NOT trigger a Pages build, so the last step
+      #   asks for one instead.
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.BOT_COMMIT_TOKEN || secrets.GITHUB_TOKEN }}
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install python-dotenv
-      - name: Execute bot
+      - name: Execute bot (writes a new post file + updates README.md)
         env:
           AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
         # --live is required because bot.py is dry-run by default.
+        # bot.py writes files only; it never runs git. The next step commits.
         # Add --jitter for a random 5-15 min delay (optional on Actions).
         run: python bot.py --live
-      - name: Commit updated SQLite queue
+      - name: Commit new post, README.md and SQLite queue
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add amazon_bot.db
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update posted timestamp" && git push)
+          # Only these paths: the queue db, the homepage list, and dated posts
+          # (YYYY-MM-DD-slug.md) in the repo root. bot.py never overwrites an
+          # existing post file, so there are no duplicate-file collisions.
+          git add -- amazon_bot.db README.md
+          git add -- ':(glob)[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md'
+          if git diff --cached --quiet; then
+            echo "Nothing to commit (no new post this run)."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Publish new affiliate post to site"
+          pushed=false
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            echo "Push attempt $attempt failed; rebasing on origin/main and retrying."
+            git pull --rebase origin main
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "::error::Could not push to main after 3 attempts."
+            exit 1
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Make sure GitHub Pages rebuilds the site
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSHED_SHA: ${{ steps.commit.outputs.sha }}
+          USED_PAT: ${{ secrets.BOT_COMMIT_TOKEN != '' }}
+        run: |
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds"
+          hdr=(-H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
+          if [ "$USED_PAT" = "true" ]; then
+            # Pushed with BOT_COMMIT_TOKEN: GitHub should start a Pages build itself.
+            # Give it a minute; only ask for a build if none covers our commit.
+            for i in 1 2 3 4 5 6; do
+              if curl -sS "${hdr[@]}" "${api}?per_page=10" | grep -q "\"commit\": *\"${PUSHED_SHA}\""; then
+                echo "GitHub Pages already has a build for ${PUSHED_SHA}."
+                exit 0
+              fi
+              sleep 10
+            done
+            echo "No Pages build for ${PUSHED_SHA} seen yet; requesting one."
+          else
+            echo "Pushed with the built-in GITHUB_TOKEN, which does not trigger a Pages build; requesting one."
+          fi
+          code=$(curl -sS -o /tmp/pages_build.json -w "%{http_code}" -X POST "${hdr[@]}" "$api" || echo 000)
+          echo "Pages build request: HTTP $code"
+          cat /tmp/pages_build.json || true
+          echo
+          if [ "$code" != "201" ]; then
+            echo "::warning::Could not request a GitHub Pages rebuild (HTTP $code). The post is committed to main; check the site, or push any commit yourself to rebuild."
+          fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
