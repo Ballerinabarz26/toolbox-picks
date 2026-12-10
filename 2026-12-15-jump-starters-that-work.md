@@ -13,7 +13,7 @@ Cold is the real test. Lithium batteries lose punch in freezing temperatures, wh
 
 Also, these packs slowly drain while sitting. Put a reminder on your phone to top it off every few months, because a dead jump starter is just a heavy paperweight. Bonus features like a USB port to charge your phone or a built-in flashlight are genuinely useful when you're stranded.
 
-[Browse portable car jump starters on Amazon](https://www.amazon.com/s?k=portable+car+jump+starter+lithium&tag=[YOUR_TAG])
+[Browse portable car jump starters on Amazon](https://www.amazon.com/s?k=portable+car+jump+starter+lithium&tag=ballerinabarz-20)
 
 Check current price on Amazon.
 

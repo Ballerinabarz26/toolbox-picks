@@ -18,7 +18,7 @@ Think about the realistic scenarios. You slide into a ditch, your battery dies i
 
 Keep your gas tank above half in winter, too. It's free insurance, and it gives you heat if you're stuck for a while. If you ever have to idle in snow, keep the tailpipe clear so exhaust can't build up in the car.
 
-[Browse winter car emergency kits on Amazon](https://www.amazon.com/s?k=winter+car+emergency+kit&tag=[YOUR_TAG])
+[Browse winter car emergency kits on Amazon](https://www.amazon.com/s?k=winter+car+emergency+kit&tag=ballerinabarz-20)
 
 Check current price on Amazon, and compare what's actually in the box.
 

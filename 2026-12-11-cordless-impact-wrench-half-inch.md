@@ -13,7 +13,7 @@ Here's the part the ads skip: an impact wrench is for getting nuts off and runni
 
 When you shop, look at breakaway torque, whether a battery you already own fits it, and whether it has adjustable power modes. Lower modes are your friend for lug nuts.
 
-[Browse 1/2-inch cordless impact wrenches on Amazon](https://www.amazon.com/s?k=cordless+impact+wrench+1%2F2+inch&tag=[YOUR_TAG])
+[Browse 1/2-inch cordless impact wrenches on Amazon](https://www.amazon.com/s?k=cordless+impact+wrench+1%2F2+inch&tag=ballerinabarz-20)
 
 Check current price on Amazon before you buy, since prices on these move a lot.
 

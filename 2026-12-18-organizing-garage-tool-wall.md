@@ -15,7 +15,7 @@ The single best trick is outlining each tool's spot with a marker or shadow foam
 
 Leave empty space. You will buy more tools, and a full wall on day one becomes a cluttered wall by spring.
 
-[Browse pegboard and tool wall organizers on Amazon](https://www.amazon.com/s?k=garage+pegboard+tool+organizer+kit&tag=[YOUR_TAG])
+[Browse pegboard and tool wall organizers on Amazon](https://www.amazon.com/s?k=garage+pegboard+tool+organizer+kit&tag=ballerinabarz-20)
 
 Check current price on Amazon.
 

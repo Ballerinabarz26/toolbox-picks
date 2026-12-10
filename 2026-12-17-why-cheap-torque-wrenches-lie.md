@@ -15,7 +15,7 @@ Other habits that make wrenches lie: dropping them, using them to break bolts lo
 
 If you depend on one for wheels or engine work, consider having it checked or calibrated every so often, or compare it against a second wrench.
 
-[Browse 1/2-inch click torque wrenches on Amazon](https://www.amazon.com/s?k=click+torque+wrench+1%2F2+inch&tag=[YOUR_TAG])
+[Browse 1/2-inch click torque wrenches on Amazon](https://www.amazon.com/s?k=click+torque+wrench+1%2F2+inch&tag=ballerinabarz-20)
 
 Check current price on Amazon.
 

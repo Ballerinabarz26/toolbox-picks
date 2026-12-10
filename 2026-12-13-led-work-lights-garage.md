@@ -13,7 +13,7 @@ Lumens get all the marketing, but brighter isn't always better. A blinding light
 
 My setup: one wide flood light for the whole bay, plus a slim magnetic light bar that goes under the hood or the car.
 
-[Browse rechargeable LED work lights on Amazon](https://www.amazon.com/s?k=rechargeable+led+work+light+magnetic&tag=[YOUR_TAG])
+[Browse rechargeable LED work lights on Amazon](https://www.amazon.com/s?k=rechargeable+led+work+light+magnetic&tag=ballerinabarz-20)
 
 Check current price on Amazon.
 

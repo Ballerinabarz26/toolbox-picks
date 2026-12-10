@@ -17,7 +17,7 @@ What actually matters:
 
 Skip sets padded with screwdriver bits and novelty extras you'll never use. And don't overbuy for your first set. Start with a solid mid-size kit, then add specialty tools as real jobs call for them. That's how you end up with tools you trust.
 
-[Browse mechanic's tool sets on Amazon](https://www.amazon.com/s?k=mechanics+tool+set+metric+sae&tag=[YOUR_TAG])
+[Browse mechanic's tool sets on Amazon](https://www.amazon.com/s?k=mechanics+tool+set+metric+sae&tag=ballerinabarz-20)
 
 Check current price on Amazon. Sales on these come around often, so it can pay to watch.
 

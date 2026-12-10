@@ -21,7 +21,7 @@ One more thing: the max PSI printed on the sidewall is the tire's limit, not wha
 
 A tread depth gauge is a cheap way to know exactly how much life you have left.
 
-[Browse tire tread depth gauges on Amazon](https://www.amazon.com/s?k=tire+tread+depth+gauge&tag=[YOUR_TAG])
+[Browse tire tread depth gauges on Amazon](https://www.amazon.com/s?k=tire+tread+depth+gauge&tag=ballerinabarz-20)
 
 Check current price on Amazon.
 

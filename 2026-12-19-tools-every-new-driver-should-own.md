@@ -16,7 +16,7 @@ New drivers get handed the keys and a lecture about insurance, but rarely a basi
 
 None of this replaces calling for help when something is unsafe. If you're on a busy road, get to safety first. But knowing how to handle the small stuff builds real confidence behind the wheel.
 
-[Browse new driver car emergency tools on Amazon](https://www.amazon.com/s?k=car+emergency+roadside+kit+new+driver&tag=[YOUR_TAG])
+[Browse new driver car emergency tools on Amazon](https://www.amazon.com/s?k=car+emergency+roadside+kit+new+driver&tag=ballerinabarz-20)
 
 Check current price on Amazon.
 
