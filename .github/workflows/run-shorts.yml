@@ -1,0 +1,96 @@
+name: Run YouTube Shorts Pipeline
+on:
+  # Runs after the main bot workflow finishes. (GitHub only fires workflow_run
+  # for workflow files on the default branch.) Manual runs are allowed too.
+  workflow_run:
+    workflows: ["Run Compliant Affiliate Bot"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write # needed so the final step can push the updated amazon_bot.db
+concurrency:
+  group: shorts-pipeline
+  cancel-in-progress: false
+jobs:
+  make-short:
+    # OFF until you turn it on: finish SHORTS_SETUP.md, add the YouTube secrets, then go to
+    # Settings > Secrets and variables > Actions > Variables and add SHORTS_ENABLED = true.
+    # Until then every run is skipped. Also skipped if the main bot run did not succeed.
+    if: ${{ vars.SHORTS_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python dependencies
+        run: pip install -r requirements-shorts.txt
+      - name: Build and upload the Short
+        env:
+          AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # private by default; set the repo variable YOUTUBE_PRIVACY_STATUS to unlisted or public when ready.
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'private' }}
+        # --live is required because youtube_shorts.py is dry-run by default.
+        run: python youtube_shorts.py --live
+      - name: Commit updated SQLite queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash
+          git add amazon_bot.db
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Record YouTube Short upload" && git push)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
