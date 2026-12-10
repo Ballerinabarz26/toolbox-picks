@@ -1,0 +1,9 @@
+# Secrets
+.env
+
+# Logs
+*.log
+
+# NOTE: amazon_bot.db is intentionally NOT ignored. The GitHub Actions
+# workflow commits it back after each run so the posted timestamps and
+# 14-day cooldown carry over between runs.
