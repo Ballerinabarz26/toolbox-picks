@@ -1,0 +1,74 @@
+name: Run Compliant Affiliate Bot
+on:
+  schedule:
+    # UTC. 14,17,20,23,2 UTC = 9 AM, 12 PM, 3 PM, 6 PM, 9 PM ET during EST (winter).
+    # During EDT (daylight saving, March-November) these land an hour later in ET
+    # (10 AM ... 10 PM); use "0 13,16,19,22,1 * * *" then to keep 9 AM-9 PM ET.
+    - cron: "0 14,17,20,23,2 * * *" # Every 3 hours (UTC)
+  workflow_dispatch:
+permissions:
+  contents: write # needed so the final step can push the updated amazon_bot.db
+jobs:
+  run-bot:
+    # OFF until you turn it on: after adding the three secrets, go to
+    # Settings > Secrets and variables > Actions > Variables and add
+    # BOT_ENABLED = true. Until then every scheduled run is skipped.
+    if: ${{ vars.BOT_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install python-dotenv
+      - name: Execute bot
+        env:
+          AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
+        # --live is required because bot.py is dry-run by default.
+        # Add --jitter for a random 5-15 min delay (optional on Actions).
+        run: python bot.py --live
+      - name: Commit updated SQLite queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add amazon_bot.db
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update posted timestamp" && git push)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
