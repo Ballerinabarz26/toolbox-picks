@@ -13,7 +13,7 @@ That's why a digital gauge earns a permanent spot in my car. A readable screen b
 
 If you don't own one yet, this is the kind I'd look at:
 
-[Heavy-Duty Digital Tire Pressure Gauge on Amazon](https://www.amazon.com/dp/B09V3KXJPB?tag=[YOUR_TAG])
+[Heavy-Duty Digital Tire Pressure Gauge on Amazon](https://www.amazon.com/dp/B07RJ2R6BN?tag=ballerinabarz-20)
 
 ---
 
