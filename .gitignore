@@ -7,3 +7,11 @@
 # NOTE: amazon_bot.db is intentionally NOT ignored. The GitHub Actions
 # workflow commits it back after each run so the posted timestamps and
 # 14-day cooldown carry over between runs.
+
+# YouTube Shorts add-on: rendered videos, local OAuth files (never commit these)
+shorts_out/
+sample/
+youtube_refresh_token.txt
+client_secret*.json
+token.json
+.venv/
