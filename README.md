@@ -9,6 +9,7 @@ Public site for Amazon Associates compliance bot posts.
 - [What a 1/2-Inch Cordless Impact Wrench Is Actually Good For](./2026-12-11-cordless-impact-wrench-half-inch.html) (December 11, 2026)
 - [Heavy-Duty Digital Tire Pressure Gauge](./2026-12-11-heavy-duty-digital-tire-pressure-gauge.html) (December 11, 2026)
 - [The Winter Car Emergency Kit I'd Actually Want If I Got Stuck](./2026-12-12-winter-car-emergency-kit.html) (December 12, 2026)
+- [1/2-Inch Cordless Impact Wrench Picks](./2026-12-12-1-2-inch-cordless-impact-wrench-picks.html) (December 12, 2026)
 - [LED Work Lights for the Garage: What Matters and What's Marketing](./2026-12-13-led-work-lights-garage.html) (December 13, 2026)
 - [How to Read Your Tire's Sidewall in Under a Minute](./2026-12-14-decoding-tire-sidewall-markings.html) (December 14, 2026)
 - [Jump Starters That Actually Start Cars, and How to Tell](./2026-12-15-jump-starters-that-work.html) (December 15, 2026)
