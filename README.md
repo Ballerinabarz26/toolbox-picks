@@ -11,6 +11,7 @@ Public site for Amazon Associates compliance bot posts.
 - [The Winter Car Emergency Kit I'd Actually Want If I Got Stuck](./2026-12-12-winter-car-emergency-kit.html) (December 12, 2026)
 - [1/2-Inch Cordless Impact Wrench Picks](./2026-12-12-1-2-inch-cordless-impact-wrench-picks.html) (December 12, 2026)
 - [LED Work Lights for the Garage: What Matters and What's Marketing](./2026-12-13-led-work-lights-garage.html) (December 13, 2026)
+- [DEWALT 20V MAX LED Work Light DCL050](./2026-12-13-dewalt-20v-max-led-work-light-dcl050.html) (December 13, 2026)
 - [How to Read Your Tire's Sidewall in Under a Minute](./2026-12-14-decoding-tire-sidewall-markings.html) (December 14, 2026)
 - [Jump Starters That Actually Start Cars, and How to Tell](./2026-12-15-jump-starters-that-work.html) (December 15, 2026)
 - [Buying Your First Mechanic's Tool Set Without Wasting Money](./2026-12-16-mechanics-tool-set-budget.html) (December 16, 2026)
