@@ -15,6 +15,7 @@ Public site for Amazon Associates compliance bot posts.
 - [HPBS H50 5000A Jump Starter with 3.0" LCD Display](./2026-12-13-hpbs-h50-5000a-jump-starter-with-3-0-lcd-display.html) (December 13, 2026)
 - [How to Read Your Tire's Sidewall in Under a Minute](./2026-12-14-decoding-tire-sidewall-markings.html) (December 14, 2026)
 - [Jump Starters That Actually Start Cars, and How to Tell](./2026-12-15-jump-starters-that-work.html) (December 15, 2026)
+- [Slime 20017 Digital Tire Pressure Gauge, 5-150 PSI](./2026-12-15-slime-20017-digital-tire-pressure-gauge-5-150-psi.html) (December 15, 2026)
 - [Buying Your First Mechanic's Tool Set Without Wasting Money](./2026-12-16-mechanics-tool-set-budget.html) (December 16, 2026)
 - [Why Your Cheap Torque Wrench Might Be Lying to You](./2026-12-17-why-cheap-torque-wrenches-lie.html) (December 17, 2026)
 - [How to Set Up a Garage Tool Wall You'll Actually Keep Organized](./2026-12-18-organizing-garage-tool-wall.html) (December 18, 2026)
