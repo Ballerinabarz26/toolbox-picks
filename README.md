@@ -19,6 +19,7 @@ Public site for Amazon Associates compliance bot posts.
 - [SWANLAKE 4-Piece Magnetic Socket Organizer Kit](./2026-12-15-swanlake-4-piece-magnetic-socket-organizer-kit.html) (December 15, 2026)
 - [ANCEL AD310 Classic OBD II Scanner Code Reader](./2026-12-15-ancel-ad310-classic-obd-ii-scanner-code-reader.html) (December 15, 2026)
 - [Buying Your First Mechanic's Tool Set Without Wasting Money](./2026-12-16-mechanics-tool-set-budget.html) (December 16, 2026)
+- [Duck Brand Window Insulation Kit, 10 Windows](./2026-12-16-duck-brand-window-insulation-kit-10-windows.html) (December 16, 2026)
 - [Why Your Cheap Torque Wrench Might Be Lying to You](./2026-12-17-why-cheap-torque-wrenches-lie.html) (December 17, 2026)
 - [How to Set Up a Garage Tool Wall You'll Actually Keep Organized](./2026-12-18-organizing-garage-tool-wall.html) (December 18, 2026)
 - [The Short List of Tools Every New Driver Should Own](./2026-12-19-tools-every-new-driver-should-own.html) (December 19, 2026)
