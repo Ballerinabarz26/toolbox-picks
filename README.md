@@ -17,6 +17,7 @@ Public site for Amazon Associates compliance bot posts.
 - [Jump Starters That Actually Start Cars, and How to Tell](./2026-12-15-jump-starters-that-work.html) (December 15, 2026)
 - [Slime 20017 Digital Tire Pressure Gauge, 5-150 PSI](./2026-12-15-slime-20017-digital-tire-pressure-gauge-5-150-psi.html) (December 15, 2026)
 - [SWANLAKE 4-Piece Magnetic Socket Organizer Kit](./2026-12-15-swanlake-4-piece-magnetic-socket-organizer-kit.html) (December 15, 2026)
+- [ANCEL AD310 Classic OBD II Scanner Code Reader](./2026-12-15-ancel-ad310-classic-obd-ii-scanner-code-reader.html) (December 15, 2026)
 - [Buying Your First Mechanic's Tool Set Without Wasting Money](./2026-12-16-mechanics-tool-set-budget.html) (December 16, 2026)
 - [Why Your Cheap Torque Wrench Might Be Lying to You](./2026-12-17-why-cheap-torque-wrenches-lie.html) (December 17, 2026)
 - [How to Set Up a Garage Tool Wall You'll Actually Keep Organized](./2026-12-18-organizing-garage-tool-wall.html) (December 18, 2026)
