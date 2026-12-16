@@ -1,10 +1,13 @@
 name: Run Compliant Affiliate Bot
 on:
   schedule:
-    # UTC. 14,17,20,23,2 UTC = 9 AM, 12 PM, 3 PM, 6 PM, 9 PM ET during EST (winter).
-    # During EDT (daylight saving, March-November) these land an hour later in ET
-    # (10 AM ... 10 PM); use "0 13,16,19,22,1 * * *" then to keep 9 AM-9 PM ET.
-    - cron: "0 14,17,20,23,2 * * *" # Every 3 hours (UTC)
+    # UTC. Twice a day, Mon-Fri = 10 runs/week (Santina's 10-a-week cap). Off the top of the hour
+    # because GitHub drops/delays exact-hour schedules. During EST (winter):
+    # 14:17 UTC = 9:17 AM ET, 22:43 UTC = 5:43 PM ET. During EDT (March-November) these land an
+    # hour later in ET; use "17 13 * * 1-5" and "43 21 * * 1-5" then.
+    # Backup: Mika's computer re-triggers only if a slot was dropped, never past 2/day or 10/week.
+    - cron: "17 14 * * 1-5"
+    - cron: "43 22 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write # needed so the final steps can push the new post, README.md and amazon_bot.db
