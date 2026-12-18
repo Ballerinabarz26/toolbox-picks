@@ -24,6 +24,7 @@ Public site for Amazon Associates compliance bot posts.
 - [Extendable Magnetic LED Pickup Tool with Flexible Neck](./2026-12-16-extendable-magnetic-led-pickup-tool-with-flexible-neck.html) (December 16, 2026)
 - [Why Your Cheap Torque Wrench Might Be Lying to You](./2026-12-17-why-cheap-torque-wrenches-lie.html) (December 17, 2026)
 - [Fanttik S1 Pro Electric Screwdriver with 16 Bits](./2026-12-17-fanttik-s1-pro-electric-screwdriver-with-16-bits.html) (December 17, 2026)
+- [WORKPRO Heavy-Duty Retractable Utility Knife with 10 Extra Blades](./2026-12-17-workpro-heavy-duty-retractable-utility-knife-with-10-extra-blades.html) (December 17, 2026)
 - [How to Set Up a Garage Tool Wall You'll Actually Keep Organized](./2026-12-18-organizing-garage-tool-wall.html) (December 18, 2026)
 - [The Short List of Tools Every New Driver Should Own](./2026-12-19-tools-every-new-driver-should-own.html) (December 19, 2026)
 
