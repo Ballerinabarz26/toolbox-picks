@@ -27,6 +27,7 @@ Public site for Amazon Associates compliance bot posts.
 - [WORKPRO Heavy-Duty Retractable Utility Knife with 10 Extra Blades](./2026-12-17-workpro-heavy-duty-retractable-utility-knife-with-10-extra-blades.html) (December 17, 2026)
 - [How to Set Up a Garage Tool Wall You'll Actually Keep Organized](./2026-12-18-organizing-garage-tool-wall.html) (December 18, 2026)
 - [AstroAI Digital Multimeter, 2000 Counts](./2026-12-18-astroai-digital-multimeter-2000-counts.html) (December 18, 2026)
+- [3-IN-ONE Garage Door Lubricant with Smart Straw, 11 oz](./2026-12-18-3-in-one-garage-door-lubricant-with-smart-straw-11-oz.html) (December 18, 2026)
 - [The Short List of Tools Every New Driver Should Own](./2026-12-19-tools-every-new-driver-should-own.html) (December 19, 2026)
 
 ---
