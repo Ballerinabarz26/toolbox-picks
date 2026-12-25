@@ -29,6 +29,7 @@ Public site for Amazon Associates compliance bot posts.
 - [AstroAI Digital Multimeter, 2000 Counts](./2026-12-18-astroai-digital-multimeter-2000-counts.html) (December 18, 2026)
 - [3-IN-ONE Garage Door Lubricant with Smart Straw, 11 oz](./2026-12-18-3-in-one-garage-door-lubricant-with-smart-straw-11-oz.html) (December 18, 2026)
 - [The Short List of Tools Every New Driver Should Own](./2026-12-19-tools-every-new-driver-should-own.html) (December 19, 2026)
+- [Heavy-Duty Digital Tire Pressure Gauge](./2026-12-25-heavy-duty-digital-tire-pressure-gauge.html) (December 25, 2026)
 
 ---
 
