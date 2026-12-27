@@ -36,6 +36,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install python-dotenv
+      # Auto-refill: if fewer than 3 products are still pending in amazon_bot.db,
+      # add fresh verified products from bestseller_pool.json (curated, no scraping,
+      # no prices or ratings, duplicates skipped). Never fails the run, so the bot
+      # step below still posts even if the pool is empty or missing.
+      - name: Refill product queue if it is running low
+        continue-on-error: true
+        run: python refill_queue.py
       - name: Execute bot (writes a new post file + updates README.md)
         env:
           AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
