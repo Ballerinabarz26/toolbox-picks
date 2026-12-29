@@ -32,6 +32,7 @@ Public site for Amazon Associates compliance bot posts.
 - [Heavy-Duty Digital Tire Pressure Gauge](./2026-12-25-heavy-duty-digital-tire-pressure-gauge.html) (December 25, 2026)
 - [DEWALT Toughseries 25 Ft. Tape Measure (DWHT36925S)](./2026-12-28-dewalt-toughseries-25-ft-tape-measure-dwht36925s.html) (December 28, 2026)
 - [IRWIN VISE-GRIP Original Locking Pliers Set, 5 Piece Set, 68](./2026-12-28-irwin-vise-grip-original-locking-pliers-set-5-piece-set-68.html) (December 28, 2026)
+- [Klein Tools D219-5C Electronics Diagonal-Cutting Pliers, 5-Inch](./2026-12-29-klein-tools-d219-5c-electronics-diagonal-cutting-pliers-5-inch.html) (December 29, 2026)
 
 ---
 
