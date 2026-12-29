@@ -31,6 +31,7 @@ Public site for Amazon Associates compliance bot posts.
 - [The Short List of Tools Every New Driver Should Own](./2026-12-19-tools-every-new-driver-should-own.html) (December 19, 2026)
 - [Heavy-Duty Digital Tire Pressure Gauge](./2026-12-25-heavy-duty-digital-tire-pressure-gauge.html) (December 25, 2026)
 - [DEWALT Toughseries 25 Ft. Tape Measure (DWHT36925S)](./2026-12-28-dewalt-toughseries-25-ft-tape-measure-dwht36925s.html) (December 28, 2026)
+- [IRWIN VISE-GRIP Original Locking Pliers Set, 5 Piece Set, 68](./2026-12-28-irwin-vise-grip-original-locking-pliers-set-5-piece-set-68.html) (December 28, 2026)
 
 ---
 
