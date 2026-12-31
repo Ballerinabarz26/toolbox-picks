@@ -35,6 +35,7 @@ Public site for Amazon Associates compliance bot posts.
 - [Klein Tools D219-5C Electronics Diagonal-Cutting Pliers, 5-Inch](./2026-12-29-klein-tools-d219-5c-electronics-diagonal-cutting-pliers-5-inch.html) (December 29, 2026)
 - [WORKPRO 120-Piece Drill Bit and Screwdriver Bit Set with Storage Case](./2026-12-29-workpro-120-piece-drill-bit-and-screwdriver-bit-set-with-storage-case.html) (December 29, 2026)
 - [Gorilla Original Glue, Waterproof Polyurethane Glue, 2 oz Bottle (Pack of 2)](./2026-12-30-gorilla-original-glue-waterproof-polyurethane-glue-2-oz-bottle-pack-of-2.html) (December 30, 2026)
+- [Lodge Pre-Seasoned Cast Iron Skillet, 10.25 Inches](./2026-12-30-lodge-pre-seasoned-cast-iron-skillet-10-25-inches.html) (December 30, 2026)
 
 ---
 
