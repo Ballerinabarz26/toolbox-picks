@@ -39,6 +39,7 @@ Public site for Amazon Associates compliance bot posts.
 - [STANLEY Quencher H2.0 FlowState Tumbler, 40 oz, Mahogany Gloss](./2026-12-31-stanley-quencher-h2-0-flowstate-tumbler-40-oz-mahogany-gloss.html) (December 31, 2026)
 - [Rubbermaid Brilliance Plastic Airtight Food Storage Containers, 20-Count](./2026-12-31-rubbermaid-brilliance-plastic-airtight-food-storage-containers-20-count.html) (December 31, 2026)
 - [BISSELL Little Green Multi-Purpose Portable Carpet Cleaner, 1400B](./2027-01-01-bissell-little-green-multi-purpose-portable-carpet-cleaner-1400b.html) (January 1, 2027)
+- [Scotch-Brite Non-Scratch Scrub Sponges, 21 Pack](./2027-01-01-scotch-brite-non-scratch-scrub-sponges-21-pack.html) (January 1, 2027)
 
 ---
 
